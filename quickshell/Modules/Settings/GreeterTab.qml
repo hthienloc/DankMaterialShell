@@ -297,7 +297,7 @@ Item {
         SettingsDeferred {
             SettingsCard {
                 SettingsNavRow {
-                    settingKey: "greeterAuth"
+                    settingKey: "greeterAuthLink"
                     tags: ["greeter", "login", "authentication", "pam", "fingerprint", "security", "key"]
                     title: I18n.tr("Authentication")
                     iconName: "fingerprint"

@@ -696,18 +696,11 @@ Column {
                     Accessible.name: modelData.text
                     onClicked: keyboard => root.parentModal?.navigateTo(modelData.id, keyboard)
 
-                    Timer {
-                        interval: 0
-                        running: true
-                        onTriggered: {
-                            const flickable = QmlUtils.findParentFlickable(installedCard.parent);
-                            if (!flickable)
-                                return;
-                            SettingsSearchService.registerCard(installedCard.highlightKey, installedCard, flickable);
-                            revealTimer.restart();
-                        }
+                    SettingsSearchRegistration {
+                        target: installedCard
+                        settingKey: installedCard.highlightKey
                     }
-                    Component.onDestruction: SettingsSearchService.unregisterCard(highlightKey, installedCard)
+                    Component.onCompleted: revealTimer.restart()
 
                     ColumnLayout {
                         id: cardContent

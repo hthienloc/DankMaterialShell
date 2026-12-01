@@ -633,8 +633,42 @@ def find_settings_components(content, filename, wrappers, tab_meta, hub_meta):
                     condition_key = "isMango"
                 elif "KeybindsService.available" in visible_raw:
                     condition_key = "keybindsAvailable"
-                elif "MultimediaService.unavailable" in visible_raw:
+                elif "MultimediaService.unavailable" in visible_raw or "MultimediaService.available" in visible_raw:
                     condition_key = "soundsAvailable"
+                elif "Fcitx5Service.available" in visible_raw:
+                    condition_key = "fcitx5Available"
+                elif "BatteryService.batteryAvailable" in visible_raw:
+                    condition_key = "batteryAvailable"
+                elif "BlurService.available" in visible_raw:
+                    condition_key = "blurAvailable"
+                elif "KeyboardLayoutService.available" in visible_raw:
+                    condition_key = "keyboardLayoutAvailable"
+                elif "SessionService.hibernateSupported" in visible_raw:
+                    condition_key = "hibernateSupported"
+                elif "SessionService.firmwareSetupSupported" in visible_raw:
+                    condition_key = "firmwareSetupSupported"
+                elif "SessionService.loginctlAvailable" in visible_raw and "SettingsData.loginctlLockIntegration" in visible_raw:
+                    condition_key = "loginctlLockEnabled"
+                elif "NightModeService.gammaControlAvailable" in visible_raw:
+                    condition_key = "gammaControlAvailable"
+                elif "DMSService.apiVersion >= 32" in visible_raw:
+                    condition_key = "nightModeTransitionAvailable"
+                elif "PolkitService.polkitAvailable" in visible_raw:
+                    condition_key = "polkitAvailable"
+                elif "DesktopService.isSystemd" in visible_raw and "DesktopService.autostartAvailable" in visible_raw:
+                    condition_key = "systemdAvailable"
+                elif "DesktopService.autostartAvailable" in visible_raw:
+                    condition_key = "autostartAvailable"
+                elif "!DMSService.dmsAvailable" in visible_raw:
+                    condition_key = "dmsUnavailable"
+                elif 'b.repo === "flatpak"' in visible_raw:
+                    condition_key = "flatpakAvailable"
+                elif 'b.repo === "homebrew"' in visible_raw:
+                    condition_key = "homebrewAvailable"
+                elif '["paru", "yay", "shelly"]' in visible_raw:
+                    condition_key = "aurAvailable"
+                elif "CalendarService.isDankActive" in visible_raw and "_taskLists.length" in visible_raw:
+                    condition_key = "taskListsAvailable"
                 elif "CupsService.cupsAvailable" in visible_raw:
                     condition_key = "cupsAvailable"
                 elif "NetworkService.networkAvailable" in visible_raw:

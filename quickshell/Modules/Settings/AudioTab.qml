@@ -179,7 +179,7 @@ Item {
                 tab: "audio"
                 tags: ["audio", "accessibility", "mono"]
                 title: I18n.tr("Mono Audio", "Audio settings: mono audio toggle")
-                settingKey: "audioMono"
+                settingKey: "audioMonoCard"
                 iconName: "a11y"
 
                 SettingsToggleRow {

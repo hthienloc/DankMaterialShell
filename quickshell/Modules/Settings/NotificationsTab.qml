@@ -260,7 +260,7 @@ Column {
         SettingsCard {
             iconName: "notifications_off"
             title: I18n.tr("Do not disturb")
-            settingKey: "doNotDisturb"
+            settingKey: "doNotDisturbCard"
 
             SettingsToggleRow {
                 settingKey: "doNotDisturb"

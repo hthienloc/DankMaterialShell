@@ -316,6 +316,7 @@ Item {
         id: page
 
         SettingsNoteRow {
+            paintBackground: false
             visible: root.loadError !== ""
             text: root.loadError
             noteIconName: "error"
@@ -324,6 +325,7 @@ Item {
         }
 
         SettingsNoteRow {
+            paintBackground: false
             visible: root.loaded && root.readOnly
             text: I18n.tr("You don't have permission to change this connection.", "network connection editor note")
             noteIconName: "lock"
@@ -359,6 +361,7 @@ Item {
         }
 
         SettingsNoteRow {
+            paintBackground: false
             visible: root.saveError !== ""
             text: root.saveError
             noteIconName: "error"

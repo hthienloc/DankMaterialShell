@@ -758,7 +758,7 @@ Column {
             SettingsSplitRow {
                 tab: "wallpaper"
                 tags: ["cycling", "automatic", "rotate", "slideshow", "folder", "interval"]
-                settingKey: "wallpaperCyclingEnabled"
+                settingKey: "wallpaperCyclingCardEnabled"
                 visible: (SessionData.wallpaperPath !== "" || root.perMonitor) && !root.perMode
                 title: I18n.tr("Automatic cycling")
                 subtitle: SettingsTabs.page("wallpaper_cycling")?.hint ?? ""
@@ -1151,7 +1151,7 @@ Column {
             tab: "theme"
             tags: ["icon", "theme", "system"]
             title: I18n.tr("Icons", "settings card title for icon theme and icon options")
-            settingKey: "iconTheme"
+            settingKey: "iconThemeCard"
 
             SettingsToggleRow {
                 tab: "theme"
@@ -1457,7 +1457,7 @@ Column {
             tab: "theme"
             tags: ["cursor", "mouse", "pointer", "theme", "size", "hide", "typing", "touch", "timeout"]
             title: I18n.tr("Cursor", "settings card title for mouse cursor theme")
-            settingKey: "cursorTheme"
+            settingKey: "cursorThemeCard"
 
             IncludeSetupBanner {
                 include: cursorInclude

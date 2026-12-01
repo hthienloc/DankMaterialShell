@@ -110,10 +110,9 @@ Item {
                     description: I18n.tr("Applies the saved profile that matches the connected displays", "display profile auto select toggle description")
                     checked: SettingsData.displayProfileAutoSelect
                     onToggled: checked => {
-                        SettingsData.displayProfileAutoSelect = checked;
+                        SettingsData.set("displayProfileAutoSelect", checked);
                         if (!checked)
                             SessionData.setActiveDisplayProfile(CompositorService.compositor, "");
-                        SettingsData.saveSettings();
                         if (checked)
                             DisplayConfigState.applyAutoConfig();
                     }
@@ -333,7 +332,7 @@ Item {
                         return;
                     const newMode = index === 1 ? "model" : "system";
                     DisplayConfigState.setOriginalDisplayNameMode(SettingsData.displayNameMode);
-                    SettingsData.displayNameMode = newMode;
+                    SettingsData.set("displayNameMode", newMode);
                 }
 
                 Connections {
@@ -366,10 +365,7 @@ Item {
                 DButton {
                     text: SettingsData.displayShowDisconnected ? I18n.tr("Hide") : I18n.tr("Show")
                     variant: "text"
-                    onClicked: {
-                        SettingsData.displayShowDisconnected = !SettingsData.displayShowDisconnected;
-                        SettingsData.saveSettings();
-                    }
+                    onClicked: SettingsData.set("displayShowDisconnected", !SettingsData.displayShowDisconnected)
                 }
             }
         }

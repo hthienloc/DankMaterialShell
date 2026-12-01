@@ -435,7 +435,7 @@ Item {
                     text: I18n.tr("Dark mode base")
                     tab: "theme"
                     tags: ["matugen", "neovim", "terminal", "template"]
-                    settingKey: "matugenTemplateNeovimSettings"
+                    settingKey: "matugenTemplateNeovimDarkBase"
                     resetKeys: []
                     currentValue: SettingsData.matugenTemplateNeovimSettings?.dark?.baseTheme ?? "github_dark"
                     options: root.neovimDarkBaseThemes.concat(root.neovimLightBaseThemes)
@@ -448,7 +448,7 @@ Item {
                     text: I18n.tr("Light mode base")
                     tab: "theme"
                     tags: ["matugen", "neovim", "terminal", "template"]
-                    settingKey: "matugenTemplateNeovimSettings"
+                    settingKey: "matugenTemplateNeovimLightBase"
                     resetKeys: []
                     currentValue: SettingsData.matugenTemplateNeovimSettings?.light?.baseTheme ?? "github_light"
                     options: root.neovimLightBaseThemes.concat(root.neovimDarkBaseThemes)
@@ -460,7 +460,7 @@ Item {
                     enabled: neovimThemeToggle.visible && neovimThemeToggle.checked
                     text: I18n.tr("Dark mode harmony")
                     tags: ["matugen", "neovim", "terminal", "template", "tint"]
-                    settingKey: "matugenTemplateNeovimSettings"
+                    settingKey: "matugenTemplateNeovimDarkHarmony"
                     resetKeys: []
                     minimum: 0
                     maximum: 100
@@ -472,7 +472,7 @@ Item {
                     enabled: neovimThemeToggle.visible && neovimThemeToggle.checked
                     text: I18n.tr("Light mode harmony")
                     tags: ["matugen", "neovim", "terminal", "template", "tint"]
-                    settingKey: "matugenTemplateNeovimSettings"
+                    settingKey: "matugenTemplateNeovimLightHarmony"
                     resetKeys: []
                     minimum: 0
                     maximum: 100

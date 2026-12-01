@@ -138,7 +138,23 @@ Singleton {
             "tailscaleAvailable": () => TailscaleService.available,
             "fcitx5Available": () => Fcitx5Service.available,
             "dockEnabled": () => (SettingsData.dockConfigs ?? []).some(dock => dock.enabled),
-            "notchDisplay": () => root.conditionBarFor("notchDisplay") !== null
+            "notchDisplay": () => root.conditionBarFor("notchDisplay") !== null,
+            "batteryAvailable": () => BatteryService.batteryAvailable,
+            "blurAvailable": () => BlurService.available,
+            "keyboardLayoutAvailable": () => KeyboardLayoutService.available,
+            "hibernateSupported": () => SessionService.hibernateSupported,
+            "firmwareSetupSupported": () => SessionService.firmwareSetupSupported,
+            "gammaControlAvailable": () => NightModeService.gammaControlAvailable,
+            "polkitAvailable": () => PolkitService.polkitAvailable,
+            "autostartAvailable": () => DesktopService.autostartAvailable,
+            "systemdAvailable": () => DesktopService.isSystemd && DesktopService.autostartAvailable,
+            "dmsUnavailable": () => !DMSService.dmsAvailable,
+            "flatpakAvailable": () => (SystemUpdateService.backends || []).some(b => b.repo === "flatpak"),
+            "homebrewAvailable": () => (SystemUpdateService.backends || []).some(b => b.repo === "homebrew"),
+            "aurAvailable": () => (SystemUpdateService.backends || []).some(b => ["paru", "yay", "shelly"].includes(b.id)),
+            "taskListsAvailable": () => CalendarService.isDankActive && (CalendarService.calendars || []).some(c => c.holdsTasks && !c.readOnly && !c.hidden),
+            "loginctlLockEnabled": () => SessionService.loginctlAvailable && SettingsData.loginctlLockIntegration,
+            "nightModeTransitionAvailable": () => DMSService.apiVersion >= 32
         })
 
     readonly property var islandBarFilters: ({

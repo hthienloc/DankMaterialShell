@@ -85,6 +85,7 @@ Item {
 
     SettingsPage {
         SettingsNoteRow {
+            paintBackground: false
             visible: !root.connected
             text: root.outdated ? I18n.tr("DMS server is outdated (API v%1, expected v%2)", "error toast, %1 is current api version, %2 is required version").arg(DMSService.apiVersion).arg(WallpaperLibraryService.requiredApiVersion) : I18n.tr("%1 not available", "%1 is a folder name").arg("DMS")
         }

@@ -127,7 +127,7 @@ Item {
                 }
 
                 SettingsToggleRow {
-                    settingKey: "lockBeforeSuspend"
+                    settingKey: "powerLockBeforeSuspend"
                     tags: ["lock", "suspend", "hibernate", "sleep", "security"]
                     text: I18n.tr("Lock before suspend")
                     description: SettingsData.isManaged("lockBeforeSuspend") ? root.managedNote : ""

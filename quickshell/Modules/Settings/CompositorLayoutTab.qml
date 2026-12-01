@@ -236,7 +236,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                 width: parent.width
                 tags: ["hyprland", "layout", "tiling", "dwindle", "master", "scrolling", "general:layout"]
                 title: I18n.tr("Tiling layout", "Hyprland settings card title")
-                settingKey: "hyprlandTilingLayout"
+                settingKey: "hyprlandTilingLayoutCard"
                 iconName: "view_quilt"
 
                 readonly property var layoutIds: ["", "dwindle", "master", "scrolling"]

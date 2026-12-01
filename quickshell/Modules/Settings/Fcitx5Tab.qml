@@ -322,6 +322,7 @@ Item {
 
     SettingsPage {
         SettingsNoteRow {
+            paintBackground: false
             visible: !root.editable
             text: I18n.tr("Update DMS to configure fcitx5 from here", "Tip displayed when dms core is too old for fcitx5")
         }

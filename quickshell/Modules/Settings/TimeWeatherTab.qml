@@ -399,7 +399,7 @@ Item {
             SettingsCard {
                 SettingsNavRow {
                     tab: "time"
-                    settingKey: "weather"
+                    settingKey: "weatherLink"
                     tags: ["weather", "location", "units"]
                     title: I18n.tr("Weather")
                     iconName: "partly_cloudy_day"
