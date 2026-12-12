@@ -77,41 +77,47 @@ Item {
             }
         }
 
-        Rectangle {
-            visible: root.mismatched
-            anchors.top: parent.top
-            anchors.right: parent.right
-            anchors.margins: Theme.spacingS
-            width: hiddenIcon.width + Theme.spacingXS * 2
-            height: width
-            radius: Theme.cornerRadiusS
-            color: Theme.surfaceContainer
+        Loader {
+            anchors.fill: parent
+            active: root.mismatched
 
-            DIcon {
-                id: hiddenIcon
-                anchors.centerIn: parent
-                name: "visibility_off"
-                size: Theme.iconSizeSmall
-                color: Theme.surfaceText
-            }
-        }
+            sourceComponent: Item {
+                Rectangle {
+                    anchors.top: parent.top
+                    anchors.right: parent.right
+                    anchors.margins: Theme.spacingS
+                    width: hiddenIcon.width + Theme.spacingXS * 2
+                    height: width
+                    radius: Theme.cornerRadiusS
+                    color: Theme.surfaceContainer
 
-        Rectangle {
-            visible: root.mismatched && root.sizeText !== ""
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottomMargin: Theme.spacingS
-            width: sizeLabel.implicitWidth + Theme.spacingS * 2
-            height: sizeLabel.implicitHeight + Theme.spacingXS * 2
-            radius: Theme.cornerRadiusS
-            color: Theme.surfaceContainer
+                    DIcon {
+                        id: hiddenIcon
+                        anchors.centerIn: parent
+                        name: "visibility_off"
+                        size: Theme.iconSizeSmall
+                        color: Theme.surfaceText
+                    }
+                }
 
-            StyledText {
-                id: sizeLabel
-                anchors.centerIn: parent
-                text: root.sizeText
-                font.pixelSize: Theme.fontSizeSmall
-                color: Theme.surfaceText
+                Rectangle {
+                    visible: root.sizeText !== ""
+                    anchors.bottom: parent.bottom
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottomMargin: Theme.spacingS
+                    width: sizeLabel.implicitWidth + Theme.spacingS * 2
+                    height: sizeLabel.implicitHeight + Theme.spacingXS * 2
+                    radius: Theme.cornerRadiusS
+                    color: Theme.surfaceContainer
+
+                    StyledText {
+                        id: sizeLabel
+                        anchors.centerIn: parent
+                        text: root.sizeText
+                        font.pixelSize: Theme.fontSizeSmall
+                        color: Theme.surfaceText
+                    }
+                }
             }
         }
 

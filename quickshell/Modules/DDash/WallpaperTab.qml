@@ -47,7 +47,9 @@ Item {
     readonly property bool blocksTabNavigation: sortMenu.menuVisible || folderMenu.open || pageJumpPopup.visible || !!wallpaperBrowserLoader.item?.shouldBeVisible
     property int gridIndex: 0
     property Item keyForwardTarget: null
+    property Item contentViewport: null
     property var parentPopout: null
+    readonly property real settledBodyHeight: contentViewport ? Math.min(DashMetrics.panelHeightFor(root.entryId, root.implicitHeight), Math.max(DashMetrics.gridRowUnit, contentViewport.availableHeight)) : height
     property var transientSurfaceTracker: null
     property bool enableAnimation: false
     property string selectedFileName: ""
@@ -63,6 +65,7 @@ Item {
     property int viewRevision: 0
     property int pagerCachePages: 1
     property bool libraryHeld: false
+    property bool _destroying: false
     readonly property bool useLibrary: WallpaperLibraryService.enabled
     readonly property int libraryRevision: WallpaperLibraryService.revision
     readonly property bool listLoading: useLibrary ? !WallpaperLibraryService.loaded : wallpaperFolderModel.status === FolderListModel.Loading && wallpaperFolderModel.count === 0
@@ -77,7 +80,8 @@ Item {
     function refreshAfterSort() {
         // Defer until FolderListModel finishes reordering.
         Qt.callLater(() => {
-            rebuildWallpaperList(true);
+            if (root && !root._destroying)
+                rebuildWallpaperList(true);
         });
     }
 
@@ -145,6 +149,8 @@ Item {
     }
 
     function rebuildWallpaperList(preferCurrentWallpaper) {
+        if (_destroying)
+            return;
         const selected = useLibrary ? WallpaperLibraryService.fitting(WallpaperLibraryService.selected(WallpaperLibraryService.items), targetScreenName) : [];
         if (useLibrary)
             selectedCount = selected.length;
@@ -164,6 +170,8 @@ Item {
                 paths.push(filePath);
             }
         }
+        if (paths.length === 0 && filteredWallpaperPaths.length === 0)
+            return;
 
         const selectCurrent = preferCurrentWallpaper && visible && active;
         if (selectCurrent) {
@@ -199,7 +207,8 @@ Item {
         Qt.callLater(revealSelection);
         if (selectCurrent) {
             Qt.callLater(() => {
-                enableAnimation = true;
+                if (root && !root._destroying)
+                    enableAnimation = true;
             });
         }
     }
@@ -263,6 +272,8 @@ Item {
     function focusSearch() {
         searchExpanded = true;
         Qt.callLater(() => {
+            if (!root || root._destroying)
+                return;
             wallpaperSearchField.forceActiveFocus();
             wallpaperSearchField.selectAll();
         });
@@ -282,10 +293,13 @@ Item {
     onSortKeyChanged: refreshAfterSort()
     onSortDescendingChanged: refreshAfterSort()
     onLibraryRevisionChanged: {
-        if (useLibrary && libraryHeld)
+        if (!_destroying && useLibrary && libraryHeld)
             rebuildWallpaperList(true);
     }
-    onUseLibraryChanged: rebuildWallpaperList(true)
+    onUseLibraryChanged: {
+        if (!_destroying)
+            rebuildWallpaperList(true);
+    }
     onSearchQueryChanged: {
         currentPage = 0;
         gridIndex = 0;
@@ -326,7 +340,7 @@ Item {
     onItemsPerPageChanged: reselectCurrent()
 
     function revealSelection() {
-        if (scrolling && wallpaperCount > 0)
+        if (!_destroying && scrolling && wallpaperCount > 0)
             scrollGrid.revealIndex(gridIndex);
     }
 
@@ -348,16 +362,22 @@ Item {
             holdLibrary();
     }
 
+    Component.onDestruction: {
+        _destroying = true;
+        libraryHeld = false;
+    }
+
     function holdLibrary() {
         libraryRelease.stop();
         libraryHeld = true;
         // Another holder may have loaded the list already, which fires no revision.
-        if (useLibrary)
+        if (useLibrary && (WallpaperLibraryService.loaded || filteredWallpaperPaths.length > 0))
             rebuildWallpaperList(true);
     }
 
     onActiveChanged: {
         if (!active) {
+            closeOverlays();
             libraryRelease.restart();
             return;
         }
@@ -559,7 +579,8 @@ Item {
         currentPage = page;
         gridIndex = cell;
         Qt.callLater(() => {
-            enableAnimation = true;
+            if (root && !root._destroying)
+                enableAnimation = true;
         });
     }
 
@@ -602,7 +623,7 @@ Item {
     }
 
     function refitList() {
-        if (WallpaperLibraryService.fitFilter && libraryHeld)
+        if (!_destroying && WallpaperLibraryService.fitFilter && libraryHeld && WallpaperLibraryService.loaded)
             rebuildWallpaperList(true);
     }
 
@@ -635,10 +656,13 @@ Item {
         id: wallpaperFolderModel
 
         onCountChanged: {
-            if (status === FolderListModel.Ready)
+            if (!root.useLibrary && !root._destroying && status === FolderListModel.Ready)
                 root.rebuildWallpaperList(true);
         }
-        onStatusChanged: root.rebuildWallpaperList(status === FolderListModel.Ready)
+        onStatusChanged: {
+            if (!root.useLibrary && !root._destroying)
+                root.rebuildWallpaperList(status === FolderListModel.Ready);
+        }
 
         showDirsFirst: false
         showDotAndDotDot: false
@@ -715,7 +739,8 @@ Item {
 
     Column {
         id: contentColumn
-        anchors.fill: parent
+        width: parent.width
+        height: root.settledBodyHeight
         spacing: 0
 
         Item {
@@ -914,7 +939,7 @@ Item {
                 activeFocusOnTab: false
                 focus: false
                 visible: root.scrolling
-                cacheBuffer: cellHeight * 2
+                cacheBuffer: Math.max(0, cellHeight)
                 currentIndex: {
                     root.viewRevision; // dependency only
                     return root.scrolling ? root.gridIndex : -1;
@@ -1149,7 +1174,7 @@ Item {
         width: pageJumpPopup.width
         height: pageJumpPopup.height
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
+        anchors.bottom: contentColumn.bottom
         anchors.bottomMargin: DashMetrics.wallpaperOverlayBottomMargin
         radius: Theme.cornerRadiusM
         sourceItem: contentColumn
@@ -1166,7 +1191,7 @@ Item {
         visible: false
         z: DashMetrics.overlayZ + 1
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
+        anchors.bottom: contentColumn.bottom
         anchors.bottomMargin: DashMetrics.wallpaperOverlayBottomMargin
 
         onVisibleChanged: {
