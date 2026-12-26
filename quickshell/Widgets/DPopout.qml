@@ -323,7 +323,7 @@ Item {
             sourceDock = item.surfaceContext.host;
             break;
         }
-        if (sourceDock) {
+        if (barConfig?.widgetExpansion === "inline" && sourceDock) {
             const bounds = sourceDock.surfaceBounds;
             const gap = CompositorService.usesConnectedFrameChromeForScreen(targetScreen) && !barConfig.useOverlayLayer ? 0 : (barConfig.popupGapsAuto !== false ? Math.max(4, barSpacing) : barConfig.popupGapsManual ?? 4);
             switch (barPosition) {
@@ -340,6 +340,19 @@ Item {
                 x = bounds.x - gap;
                 break;
             }
+        }
+        if (barConfig?.widgetExpansion === "popout" && targetScreen) {
+            const anchor = BarWidgetService.naturalPopoutAnchor(targetScreen, sourceItem, section);
+            if (!anchor)
+                return;
+            x = anchor.trigger.x;
+            y = anchor.trigger.y;
+            width = anchor.trigger.width;
+            section = anchor.section;
+            barPosition = anchor.position;
+            barThickness = anchor.thickness;
+            barSpacing = anchor.spacing;
+            barConfig = anchor.config;
         }
         triggerX = x;
         triggerY = y;
