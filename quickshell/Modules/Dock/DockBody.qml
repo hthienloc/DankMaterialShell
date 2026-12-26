@@ -516,7 +516,11 @@ FocusScope {
 
     readonly property bool overviewReveal: dock.config.openOnOverview && CompositorService.overviewActiveForScreen(dock._dockScreenName)
     readonly property bool windowPreviewOpen: appProvider.item?.stripItem?.previewOpen ?? false
-    readonly property bool hoverOrActive: dockMouseArea.containsMouse || dock.interactionActive || contextMenuOpen || revealSticky || windowPreviewOpen
+    readonly property bool popoutPinsReveal: {
+        const activePopout = PopoutManager.currentPopoutsByScreen[dock._dockScreenName];
+        return !!(activePopout?.sourceDock === dock && activePopout?.shouldBeVisible);
+    }
+    readonly property bool hoverOrActive: dockMouseArea.containsMouse || dock.interactionActive || contextMenuOpen || revealSticky || windowPreviewOpen || popoutPinsReveal
     property bool _overviewSnapPending: false
 
     onOverviewRevealChanged: _overviewSnapPending = overviewReveal && usesConnectedFrameChrome && !reveal && !_modalRetractActive
