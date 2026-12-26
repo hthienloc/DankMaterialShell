@@ -1082,9 +1082,8 @@ Item {
     }
 
     readonly property real joinedBarWing: joinsBar ? barWingSize : 0
-    readonly property bool _usesConnectedBarAnchor: root.usesConnectedSurfaceChrome && !popoutHandle.sourceDock
     readonly property real connectedAnchorX: {
-        if (!_usesConnectedBarAnchor)
+        if (!root.usesConnectedSurfaceChrome)
             return triggerX;
         switch (effectiveBarPosition) {
         case SettingsData.Position.Left:
@@ -1096,7 +1095,7 @@ Item {
         }
     }
     readonly property real connectedAnchorY: {
-        if (!_usesConnectedBarAnchor)
+        if (!root.usesConnectedSurfaceChrome)
             return triggerY;
         switch (effectiveBarPosition) {
         case SettingsData.Position.Top:
